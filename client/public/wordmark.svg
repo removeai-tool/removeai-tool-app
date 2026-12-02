@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-3 -9 338 62" role="img" shape-rendering="geometricPrecision">
+  <title>removeai</title>
+  <g id="wordmark" fill="none" stroke="#1E1B2E" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round">
+    <path id="r" d="M4.75 45.25V30A15.25 15.25 0 0 1 20 14.75H25"/>
+    <path id="e1" d="M38.75 30H69.25A15.25 15.25 0 1 0 65.7 39.8"/>
+    <path id="m" d="M82.75 45.25V26.5A11.75 11.75 0 0 1 106.25 26.5V45.25M106.25 26.5A11.75 11.75 0 0 1 129.75 26.5V45.25"/>
+    <path id="v" d="M187.75 14.75L203 45.25L218.25 14.75"/>
+    <path id="e2" d="M231.75 30H262.25A15.25 15.25 0 1 0 258.7 39.8"/>
+    <path id="a" d="M306.25 14.75V45.25M306.25 30A15.25 15.25 0 1 1 306.25 29.99"/>
+    <path id="i-stem" d="M322.75 14.75V45.25"/>
+  </g>
+  <circle id="i-dot" cx="322.75" cy="0" r="4.4" fill="#1E1B2E"/>
+  <circle id="o" cx="158" cy="30" r="15.25" fill="none" stroke="#F5C400" stroke-width="7.2" stroke-dasharray="8.4 3.58" stroke-dashoffset="4.2"/>
+</svg>

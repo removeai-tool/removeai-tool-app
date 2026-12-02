@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img"><title>Remove Ai mark: split square</title>
+<rect id="bg" width="64" height="64" rx="15" fill="#FFD43B"/>
+<g id="mark" fill="#1E1B2E">
+<path d="M21 12H32V52H21A9 9 0 0 1 12 43V21A9 9 0 0 1 21 12Z"/>
+<path d="M42 12H43A9 9 0 0 1 52 21V22H42Z"/>
+<rect x="32" y="22" width="10" height="10"/><rect x="42" y="32" width="10" height="10"/><rect x="32" y="42" width="10" height="10"/>
+</g></svg>

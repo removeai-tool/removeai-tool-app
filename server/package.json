@@ -1,0 +1,19 @@
+{
+  "name": "bg-remover-server",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch src/index.js --port 5000",
+    "start": "node src/index.js",
+    "download-model": "node scripts/download-model.js",
+    "test:quality": "node scripts/test-quality.js",
+    "benchmark": "node scripts/benchmark.js",
+    "build:cards": "node scripts/build-cards.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "multer": "^2.0.2",
+    "onnxruntime-node": "^1.22.0",
+    "sharp": "^0.34.3"
+  }
+}

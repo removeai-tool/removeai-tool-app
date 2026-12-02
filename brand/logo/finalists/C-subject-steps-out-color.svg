@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img"><title>Remove Ai mark: subject steps out</title>
+<rect id="bg" width="64" height="64" rx="15" fill="#FFD43B"/>
+<g id="mark" fill="#1E1B2E" fill-rule="evenodd">
+<path d="M18 21H23V26H16V46H48V26H41V21H46A7 7 0 0 1 53 28V46A7 7 0 0 1 46 53H18A7 7 0 0 1 11 46V28A7 7 0 0 1 18 21Z"/>
+<circle cx="32" cy="20" r="8"/>
+<path d="M21 46C21 37 26 32 32 32C38 32 43 37 43 46Z"/>
+</g></svg>

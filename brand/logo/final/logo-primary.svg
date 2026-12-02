@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" shape-rendering="geometricPrecision">
+  <title>Remove Ai</title>
+  <defs>
+    <clipPath id="card"><rect x="96" y="96" width="320" height="320" rx="44"/></clipPath>
+    <clipPath id="left"><rect x="0" y="0" width="256" height="512"/></clipPath>
+    <clipPath id="right"><rect x="256" y="0" width="256" height="512"/></clipPath>
+    <pattern id="checker" x="96" y="96" width="64" height="64" patternUnits="userSpaceOnUse">
+      <rect width="64" height="64" fill="#FFFFFF"/>
+      <rect width="32" height="32" fill="#E6E5EE"/>
+      <rect x="32" y="32" width="32" height="32" fill="#E6E5EE"/>
+    </pattern>
+  </defs>
+
+  <!-- App tile -->
+  <rect id="bg" width="512" height="512" rx="116" fill="#FFD43B"/>
+
+  <g id="photo" clip-path="url(#card)">
+    <!-- Original half: sky, sun, hills -->
+    <g clip-path="url(#left)">
+      <rect x="96" y="96" width="160" height="320" fill="#5AB2FF"/>
+      <rect x="96" y="96" width="160" height="96" fill="#4AA6FA"/>
+      <circle cx="156" cy="168" r="28" fill="#FFF1A6"/>
+      <path d="M96 338C142 300 202 300 256 328V416H96Z" fill="#45C882"/>
+      <path d="M96 372C140 350 200 352 256 376V416H96Z" fill="#2EAE69"/>
+    </g>
+    <!-- Removed half: transparency -->
+    <g clip-path="url(#right)">
+      <rect x="96" y="96" width="320" height="320" fill="url(#checker)"/>
+    </g>
+    <!-- Subject (kept across both halves) -->
+    <g id="subject" fill="#1E1B2E">
+      <circle cx="256" cy="226" r="58"/>
+      <path d="M150 416V404C150 342 198 304 256 304C314 304 362 342 362 404V416Z"/>
+    </g>
+  </g>
+
+  <!-- Photo frame -->
+  <rect x="96" y="96" width="320" height="320" rx="44" fill="none" stroke="#1E1B2E" stroke-width="16"/>
+
+  <!-- Cut line / slider -->
+  <g id="slider">
+    <line x1="256" y1="70" x2="256" y2="442" stroke="#1E1B2E" stroke-width="22" stroke-linecap="round"/>
+    <line x1="256" y1="70" x2="256" y2="442" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round"/>
+    <circle cx="256" cy="368" r="34" fill="#FFFFFF" stroke="#1E1B2E" stroke-width="11"/>
+    <path d="M247 354L234 368L247 382M265 354L278 368L265 382" fill="none" stroke="#1E1B2E" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

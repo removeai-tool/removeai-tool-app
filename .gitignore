@@ -1,0 +1,7 @@
+node_modules/
+client/dist/
+server/models/*.onnx
+server/models/*.part
+client/dist-ssr/
+.env
+.env.*
