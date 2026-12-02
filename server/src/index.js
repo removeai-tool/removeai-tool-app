@@ -44,6 +44,28 @@ app.use((req, res, next) => {
   next();
 });
 
+// CORS: lets the website on another domain (e.g. Vercel) call this API.
+// ALLOWED_ORIGINS = comma-separated list, e.g. "https://removeai.tools,https://www.removeai.tools"
+const allowedOrigins = (process.env.ALLOWED_ORIGINS || '')
+  .split(',')
+  .map((o) => o.trim().replace(/\/+$/, ''))
+  .filter(Boolean);
+app.use('/api', (req, res, next) => {
+  const origin = req.headers.origin;
+  if (origin && allowedOrigins.includes(origin)) {
+    res.set({
+      'Access-Control-Allow-Origin': origin,
+      'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+      'Access-Control-Allow-Headers': 'Content-Type',
+      'Access-Control-Expose-Headers': 'X-Model',
+      'Access-Control-Max-Age': '86400',
+      Vary: 'Origin',
+    });
+  }
+  if (req.method === 'OPTIONS') return res.sendStatus(origin && allowedOrigins.includes(origin) ? 204 : 403);
+  next();
+});
+
 app.get('/api/health', (_req, res) => {
   res.json({
     ok: true,

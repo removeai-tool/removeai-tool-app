@@ -1,3 +1,4 @@
+import { API_URL } from '../config.js';
 export const FORMATS = [
   { id: 'png', label: 'PNG', mime: 'image/png', alpha: true, hint: 'Best quality, transparent' },
   { id: 'jpg', label: 'JPG', mime: 'image/jpeg', alpha: false, hint: 'Small file, no transparency' },
@@ -22,7 +23,7 @@ export async function removeBackgroundApi(file, signal, quality = 'best') {
   form.append('image', file);
   let res;
   try {
-    res = await fetch('/api/remove-bg', { method: 'POST', body: form, signal });
+    res = await fetch(`${API_URL}/api/remove-bg`, { method: 'POST', body: form, signal });
   } catch (err) {
     if (err.name === 'AbortError') throw err;
     throw new Error("Can't reach the server. Is it running?");
@@ -35,7 +36,7 @@ async function convertOnServer(blob, format) {
   const form = new FormData();
   form.append('format', format);
   form.append('image', blob, 'image.png');
-  const res = await fetch('/api/convert', { method: 'POST', body: form });
+  const res = await fetch(`${API_URL}/api/convert`, { method: 'POST', body: form });
   if (!res.ok) throw new Error(await readError(res));
   return res.blob();
 }
