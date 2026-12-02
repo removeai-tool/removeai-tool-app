@@ -10,7 +10,8 @@ import { decontaminate } from './refine.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 export const MODELS_DIR = path.resolve(__dirname, '../models');
-const MAX_SIDE = 4096; // cap very large uploads to keep memory/time reasonable
+// Cap very large uploads to keep memory/time reasonable. On small servers (512 MB) set BG_MAX_SIDE=2048.
+const MAX_SIDE = Number(process.env.BG_MAX_SIDE) || 4096;
 
 export const modelPath = (name) => path.join(MODELS_DIR, MODELS[name].file);
 
@@ -29,7 +30,8 @@ export function getSession(name) {
     const providers = executionProviders();
     const promise = ort.InferenceSession.create(modelPath(name), {
       executionProviders: providers,
-      graphOptimizationLevel: 'all',
+      // 'basic' uses noticeably less memory than 'all' at about the same speed; set BG_GRAPH_OPT=basic on small servers.
+      graphOptimizationLevel: process.env.BG_GRAPH_OPT || 'all',
       executionMode: 'sequential',
       intraOpNumThreads: os.availableParallelism?.() || os.cpus().length,
       // Release memory between runs instead of growing an arena (avoids out-of-memory on big models).
