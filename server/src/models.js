@@ -19,6 +19,15 @@ export const MODELS = {
     std: [1, 1, 1],
     sigmoid: false,
   },
+  // U2-Net portable (Apache-2.0): tiny (~4.6 MB) and light on memory. Fits on 512 MB servers.
+  u2netp: {
+    label: 'U2-Net portable',
+    file: 'u2netp.onnx',
+    size: 320,
+    mean: [0.485, 0.456, 0.406],
+    std: [0.229, 0.224, 0.225],
+    sigmoid: false,
+  },
 };
 
 export const DEFAULT_MODEL = 'birefnet-general'; // "Best quality"
