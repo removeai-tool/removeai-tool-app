@@ -20,5 +20,8 @@ parentPort.on('message', (msg) => {
     } catch (err) {
       parentPort.postMessage({ id: msg.id, error: err.message });
     }
+    // Free this image's large buffers right away (only when started with --expose-gc), so memory
+    // doesn't pile up between requests on small servers.
+    globalThis.gc?.();
   });
 });
