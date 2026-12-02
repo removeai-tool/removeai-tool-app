@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "node --watch src/index.js --port 5000",
-    "start": "node src/index.js",
+    "start": "node --expose-gc src/index.js",
     "download-model": "node scripts/download-model.js",
     "test:quality": "node scripts/test-quality.js",
     "benchmark": "node scripts/benchmark.js",
